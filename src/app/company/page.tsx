@@ -3,7 +3,6 @@ import Link from "next/link";
 import {
   Building,
   Users,
-  Briefcase,
   MapPin,
   Mail,
   ArrowRight,
@@ -18,41 +17,6 @@ export const metadata: Metadata = {
 };
 
 export default function CompanyPage() {
-  const openRoles = [
-    {
-      title: "Arena Operations Director",
-      department: "Event Operations",
-      location: "Toronto / GTA, ON",
-      type: "Event Contract",
-      description:
-        "Lead on-site gameday operations across event rinks. Ensure dressing rooms, towel service, timekeeping, and on-ice scheduling run smoothly.",
-    },
-    {
-      title: "Chief Officiating Supervisor",
-      department: "Officiating & Safety",
-      location: "Southern Ontario",
-      type: "Part-Time / Contract",
-      description:
-        "Manage certified referee assignment, enforce the Player Code of Conduct, and oversee division balance.",
-    },
-    {
-      title: "Gameday Video & Highlight Editor",
-      department: "Media & Content",
-      location: "Toronto, ON (Hybrid)",
-      type: "Contract",
-      description:
-        "Produce post-game final-score graphics, team photos, and highlight reels delivered within 72 hours of tournament play.",
-    },
-    {
-      title: "Host & Equipment Attendant",
-      department: "Player Experience",
-      location: "Richmond Hill / GTA",
-      type: "Event Weekends",
-      description:
-        "Welcome teams at the rink, manage custom stall nameplates, essentials tape station, cold towels, and player check-in.",
-    },
-  ];
-
   return (
     <div className="flex flex-col">
       {/* HERO */}
@@ -212,73 +176,22 @@ export default function CompanyPage() {
         </div>
       </section>
 
-      {/* CAREERS */}
-      <section id="careers" className="py-24 bg-brand-navy border-b border-brand-border px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
-            <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-card border border-brand-border text-brand-cream text-xs font-bold uppercase tracking-wider mb-3">
-                <Briefcase className="w-3.5 h-3.5 text-brand-accent" />
-                EVENT CREW & ROLES
-              </div>
-              <h2 className="text-3xl sm:text-5xl font-athletic text-brand-cream tracking-tight font-black">
-                Work With Veddie
-              </h2>
-              <p className="text-sm sm:text-base text-brand-muted mt-2 max-w-xl">
-                We’re building an on-site team of event operators, certified officials, video editors, and locker room hosts for our April 2027 events.
-              </p>
-            </div>
-
-            <a
-              href="mailto:careers@veddiehockey.com?subject=Veddie%20Gameday%20Inquiry"
-              className="px-8 py-3.5 rounded-xl bg-brand-accent text-brand-navy text-xs font-bold uppercase tracking-wider hover:bg-brand-accent-hover transition-all shrink-0 shadow-lg"
-            >
-              General Application &rarr;
-            </a>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {openRoles.map((role) => (
-              <div
-                key={role.title}
-                className="p-8 rounded-2xl bg-brand-surface border border-brand-border hover:border-brand-accent transition-colors flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="text-xs font-bold uppercase tracking-wider text-brand-accent">
-                      {role.department}
-                    </span>
-                    <span className="text-xs font-bold uppercase px-2.5 py-1 rounded bg-brand-card text-brand-cream border border-brand-border">
-                      {role.type}
-                    </span>
-                  </div>
-
-                  <h3 className="text-xl font-athletic text-brand-cream mb-1 font-bold">
-                    {role.title}
-                  </h3>
-                  <div className="flex items-center gap-1.5 text-xs text-brand-muted mb-4 font-mono">
-                    <MapPin className="w-3.5 h-3.5 text-brand-accent" />
-                    <span>{role.location}</span>
-                  </div>
-
-                  <p className="text-sm text-brand-muted leading-relaxed mb-6 font-sans">
-                    {role.description}
-                  </p>
-                </div>
-
-                <div className="pt-4 border-t border-brand-border flex items-center justify-between">
-                  <a
-                    href={`mailto:careers@veddiehockey.com?subject=Application:%20${encodeURIComponent(
-                      role.title
-                    )}`}
-                    className="text-xs font-bold uppercase tracking-wider text-brand-cream hover:text-brand-accent transition-colors flex items-center gap-1.5"
-                  >
-                    Apply For Role <ArrowRight className="w-3.5 h-3.5 stroke-[2]" />
-                  </a>
-                </div>
-              </div>
-            ))}
-          </div>
+      {/* CAREERS / GET INVOLVED */}
+      <section id="careers" className="py-20 bg-brand-navy border-b border-brand-border px-4 sm:px-6 lg:px-8">
+        <div className="max-w-4xl mx-auto text-center">
+          <h2 className="text-3xl sm:text-5xl font-athletic text-brand-cream tracking-tight font-black mb-4">
+            Work With Veddie
+          </h2>
+          <p className="text-base sm:text-lg text-brand-muted mb-8 font-sans">
+            Want to get involved? Email us.
+          </p>
+          <a
+            href="mailto:info@veddiehockey.com?subject=Get%20Involved%20with%20Veddie"
+            className="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-brand-accent text-brand-navy text-xs font-bold uppercase tracking-wider hover:bg-brand-accent-hover transition-all shadow-lg"
+          >
+            <Mail className="w-4 h-4" />
+            <span>Email info@veddiehockey.com</span>
+          </a>
         </div>
       </section>
 

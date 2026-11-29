@@ -129,7 +129,7 @@ export default function Navbar() {
                       onClick={() => setCompanyDropdownOpen(false)}
                       className="block px-4 py-2.5 rounded-lg hover:bg-brand-card text-sm font-semibold text-brand-cream hover:text-brand-accent transition-colors"
                     >
-                      Contact Desk
+                      Contact
                     </Link>
                   </div>
                 </div>

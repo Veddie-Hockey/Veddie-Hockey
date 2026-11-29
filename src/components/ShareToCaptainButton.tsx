@@ -14,7 +14,7 @@ interface ShareToCaptainButtonProps {
 
 export default function ShareToCaptainButton({
   title = "Veddie Hockey - Men's Hockey in the GTA",
-  text = "Check out Veddie Hockey: real refs, stall nameplates, verified divisions, and a final score worth keeping.",
+  text = "Check out Veddie Hockey: real refs, verified divisions, and a final score worth keeping.",
   url,
   customUrl,
   className = "",

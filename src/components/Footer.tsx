@@ -136,7 +136,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link href="/contact" className="hover:text-brand-accent transition-colors">
-                  Contact Desk
+                  Contact
                 </Link>
               </li>
             </ul>

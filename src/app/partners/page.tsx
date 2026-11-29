@@ -157,9 +157,6 @@ export default function PartnersPage() {
             <p className="text-base text-brand-muted leading-relaxed">
               Adult hockey players don’t watch perimeter rink board banners while racing back on defense. They look at their custom stall nameplate, cold towel, and the final-score graphic that gets shared into WhatsApp and iMessage.
             </p>
-            <div className="mt-3 inline-flex items-center gap-2 px-3 py-1 rounded bg-brand-card border border-brand-border text-xs text-brand-accent font-semibold">
-              <span>Projected reach: 1,000+ active adult hockey players across the GTA</span>
-            </div>
           </div>
 
           {/* Sponsor Opportunities Grid */}

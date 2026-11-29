@@ -4,7 +4,6 @@ import {
   ArrowRight,
   Trophy,
   Calendar,
-  Gift,
   Swords,
   Users,
 } from "lucide-react";
@@ -199,7 +198,7 @@ export default function HomePage() {
                   Early April 2027 · Open, 40+, 50+ and 60+
                 </p>
                 <p className="text-xs text-slate-300 leading-relaxed font-sans mb-8">
-                  Standalone weekend tournament with 3 guaranteed games, strict divisions, certified referees, and player stall nameplates.
+                  Standalone weekend tournament with 3 guaranteed games, strict divisions, certified referees, and the pro dressing room experience.
                 </p>
               </div>
 
@@ -407,39 +406,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* =========================================================================
-          CONTEST BANNER
-      ========================================================================= */}
-      <section className="py-20 bg-[#071322] border-b border-brand-border px-4 sm:px-6 lg:px-8">
-        <div className="max-w-5xl mx-auto p-8 sm:p-12 rounded-3xl bg-gradient-to-r from-brand-surface via-[#0b203a] to-brand-surface border-2 border-brand-accent/40 shadow-2xl flex flex-col md:flex-row items-center justify-between gap-8">
-          <div className="max-w-xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-accent/20 text-brand-accent text-xs font-bold uppercase tracking-wider mb-3">
-              <Gift className="w-4 h-4" />
-              WIN YOUR TEAM A WEEKEND IN RICHMOND HILL
-            </div>
-            <h2 className="text-3xl sm:text-4xl font-athletic text-brand-cream font-black mb-3">
-              "I Used To… Now I’m a Veddie."
-            </h2>
-            <p className="text-sm text-slate-200 font-sans italic mb-4 leading-relaxed">
-              “I used to find away games with my dad, an arena book, and a map the size of a matchbox with four streets on it. Now I’m a Veddie.”
-            </p>
-            <p className="text-xs text-brand-muted font-sans leading-relaxed">
-              Submit your favourite hockey memory for a chance to win an official Veddie championship hoodie and your team’s entry into our April Invitational.
-            </p>
-          </div>
-
-          <div className="flex flex-col sm:flex-row md:flex-col gap-3 w-full sm:w-auto shrink-0">
-            <Link
-              href="/contest"
-              className="px-8 py-4 rounded-xl bg-brand-accent text-brand-navy font-bold text-xs uppercase tracking-wider hover:bg-brand-accent-hover transition-all shadow-xl text-center flex items-center justify-center gap-2"
-            >
-              <span>Enter The Contest</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-            <ShareToCaptainButton variant="secondary" />
-          </div>
-        </div>
-      </section>
     </div>
   );
 }
