@@ -171,10 +171,10 @@ export default function PlayPage() {
                 </span>
               </div>
               <h4 className="text-sm font-semibold text-brand-cream/90 mb-1">
-                Open, 40+, 50+ and 60+. Real refs, three games minimum and your name above the stall.
+                Open, 40+, 50+ and 60+. Real refs, three games minimum and the pro dressing room experience.
               </h4>
               <p className="text-xs text-slate-300 max-w-xl font-sans">
-                Standalone weekend tournament with strict divisions, certified referees, and player stall nameplates.
+                Standalone weekend tournament with strict divisions, certified referees, and fresh towels waiting.
               </p>
             </div>
           </div>

@@ -76,7 +76,7 @@ export default function HomePage() {
               You don’t have to be a pro to feel like one.
             </h2>
             <p className="text-base sm:text-lg text-brand-muted font-sans leading-relaxed">
-              Your name above the stall. A division that fits your team. Highlights worth sending to the group chat. From league nights to championship weekends, this is Veddie Hockey.
+              Clean towels waiting. A division that fits your team. Highlights worth sending to the group chat. From league nights to championship weekends, this is Veddie Hockey.
             </p>
           </div>
 
@@ -100,7 +100,7 @@ export default function HomePage() {
                   Ready before you are.
                 </h3>
                 <p className="text-xs text-slate-300 leading-relaxed font-sans">
-                  Walk in with your team. Your name is above the stall, the tape is ready and your playlist is on.
+                  Walk in with your team. Fresh towels folded, cold drinks ready and your playlist is on.
                 </p>
               </div>
             </div>
@@ -148,7 +148,7 @@ export default function HomePage() {
                   A final score worth keeping.
                 </h3>
                 <p className="text-xs text-slate-300 leading-relaxed font-sans">
-                  Relive it the next morning with the team photo, a final-score graphic and clips for the group chat.
+                  Relive it the next morning with highlight clips, verified scores and game footage for the group chat.
                 </p>
               </div>
             </div>

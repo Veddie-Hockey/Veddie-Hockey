@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Calendar, Trophy, ArrowRight, CheckCircle2, Shield, Clock, MapPin } from "lucide-react";
+import { Calendar, Trophy, ArrowRight, Shield, Clock, MapPin } from "lucide-react";
 import LeadCaptureForm from "@/components/LeadCaptureForm";
 import ShareToCaptainButton from "@/components/ShareToCaptainButton";
 
@@ -122,97 +122,6 @@ export default function TournamentsPage() {
                 </span>
                 <p className="text-brand-cream font-semibold text-sm">Rolling by Division</p>
                 <p className="mt-0.5">Rosters due 14 days prior</p>
-              </div>
-            </div>
-
-            {/* WHAT'S INCLUDED: The Room, The Game, The Coverage */}
-            <div className="pt-6 border-t border-brand-border/60">
-              <h4 className="text-lg font-athletic text-brand-cream font-bold mb-6">
-                What’s Included: The Full Pro Treatment
-              </h4>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                {/* The Room */}
-                <div className="p-6 rounded-2xl bg-brand-navy/60 border border-brand-border">
-                  <span className="text-xs font-bold uppercase tracking-wider text-brand-accent block mb-2 font-athletic">
-                    The Room
-                  </span>
-                  <ul className="space-y-2 text-xs text-slate-300 font-sans">
-                    <li className="flex items-center gap-2">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-brand-accent shrink-0" />
-                      <span>Custom player stall nameplates</span>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-brand-accent shrink-0" />
-                      <span>Room ready before team arrival</span>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-brand-accent shrink-0" />
-                      <span>Tape & essentials station ready</span>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-brand-accent shrink-0" />
-                      <span>Fresh towel for every player</span>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-brand-accent shrink-0" />
-                      <span>Pregame music playlist ready</span>
-                    </li>
-                  </ul>
-                </div>
-
-                {/* The Game */}
-                <div className="p-6 rounded-2xl bg-brand-navy/60 border border-brand-border">
-                  <span className="text-xs font-bold uppercase tracking-wider text-brand-accent block mb-2 font-athletic">
-                    The Game
-                  </span>
-                  <ul className="space-y-2 text-xs text-slate-300 font-sans">
-                    <li className="flex items-center gap-2">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-brand-accent shrink-0" />
-                      <span>Two certified refs & scorekeeper</span>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-brand-accent shrink-0" />
-                      <span>Strict skill & age division review</span>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-brand-accent shrink-0" />
-                      <span>Warm-up pucks provided on ice</span>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-brand-accent shrink-0" />
-                      <span>Live online stats and standings</span>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-brand-accent shrink-0" />
-                      <span>Three Stars post-game recognition</span>
-                    </li>
-                  </ul>
-                </div>
-
-                {/* The Coverage */}
-                <div className="p-6 rounded-2xl bg-brand-navy/60 border border-brand-border">
-                  <span className="text-xs font-bold uppercase tracking-wider text-brand-accent block mb-2 font-athletic">
-                    The Coverage
-                  </span>
-                  <ul className="space-y-2 text-xs text-slate-300 font-sans">
-                    <li className="flex items-center gap-2">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-brand-accent shrink-0" />
-                      <span>High-resolution team photo</span>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-brand-accent shrink-0" />
-                      <span>Digital final-score graphic (72h)</span>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-brand-accent shrink-0" />
-                      <span>Highlights for the group chat</span>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-brand-accent shrink-0" />
-                      <span>Division championship trophies</span>
-                    </li>
-                  </ul>
-                </div>
               </div>
             </div>
           </div>

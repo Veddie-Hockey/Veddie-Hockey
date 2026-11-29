@@ -63,7 +63,7 @@ export default function OurStoryPage() {
               A standard built for players who care.
             </h3>
             <p className="text-sm text-brand-muted leading-relaxed">
-              We started Veddie because the guys who play every week deserve the pro treatment: your name above the stall, cold towels waiting, certified officials, digital scorekeeping and photos worth sharing.
+              We started Veddie because the guys who play every week deserve the pro treatment: cold towels waiting, certified officials, digital scorekeeping and photos worth sharing.
             </p>
           </div>
 

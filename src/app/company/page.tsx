@@ -86,7 +86,7 @@ export default function CompanyPage() {
                   We launch in April 2027 with two flagship events in the Greater Toronto Area: the Veddie Invitational for open entry across four age divisions, and the Champions Cup in Richmond Hill for qualifying league winners.
                 </p>
                 <p className="text-brand-navy font-bold">
-                  Our operational standard is straightforward: custom stall nameplates, essentials tape station, cold towels, certified referees, digital scorekeeping, and photos delivered to your phone.
+                  Our operational standard is straightforward: fresh towels, cold drinks, certified referees, digital scorekeeping, and photos delivered to your phone.
                 </p>
               </div>
 

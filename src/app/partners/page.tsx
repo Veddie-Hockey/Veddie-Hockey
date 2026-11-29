@@ -30,7 +30,7 @@ export default function PartnersPage() {
     },
     {
       title: "The Room",
-      description: "Branding on custom player nameplates, essentials tape station, and dressing room towels.",
+      description: "Branding on dressing room towels, cold hydration stations, and post-game refreshments.",
       icon: DoorClosed,
     },
     {
@@ -155,7 +155,7 @@ export default function PartnersPage() {
               Put your name where adult hockey players actually look: the room and the group chat.
             </h2>
             <p className="text-base text-brand-muted leading-relaxed">
-              Adult hockey players don’t watch perimeter rink board banners while racing back on defense. They look at their custom stall nameplate, cold towel, and the final-score graphic that gets shared into WhatsApp and iMessage.
+              Adult hockey players don’t watch perimeter rink board banners while racing back on defense. They look at their clean cold towel, hydrated bench, and highlight clips that get shared into WhatsApp and iMessage.
             </p>
           </div>
 
@@ -194,7 +194,7 @@ export default function PartnersPage() {
                   Sample Gameday Placement
                 </h3>
                 <p className="text-xs text-brand-muted leading-relaxed mb-4">
-                  "Presented by [Your Brand]" watermark on all digital post-game result cards and high-res dressing room nameplates.
+                  "Presented by [Your Brand]" watermark on all digital post-game result cards and tournament coverage.
                 </p>
               </div>
               <div className="p-3 rounded-lg bg-brand-surface border border-brand-border text-center">

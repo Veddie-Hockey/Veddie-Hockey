@@ -89,7 +89,7 @@ export default function LeaguesPage() {
             Feel like you’re in the pros
           </h2>
           <p className="text-sm sm:text-base text-slate-300 leading-relaxed font-sans mb-6">
-            Walk into the room and find your name above your stall. See what a Veddie game night looks like, from warmups to the final buzzer.
+            Walk into the room with fresh towels, cold drinks, and your playlist ready. See what a Veddie game night looks like, from warmups to the final buzzer.
           </p>
           <Link
             href="/experience"

@@ -96,7 +96,7 @@ export default function ExperiencePage() {
           </h1>
 
           <p className="text-base sm:text-xl text-brand-muted max-w-2xl mx-auto mb-10 leading-relaxed font-sans">
-            You’ve put in years of late skates because you love the game. You don’t have to be a pro to feel like one. Your name above the stall, certified refs and a final score worth keeping, at every level.
+            You’ve put in years of late skates because you love the game. You don’t have to be a pro to feel like one. Clean towels waiting, certified refs and real standings, at every level.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-6">
@@ -129,7 +129,7 @@ export default function ExperiencePage() {
                 “Ready before you are.”
               </p>
               <p className="text-xs text-brand-muted leading-relaxed">
-                Walk in with your team. Your name is above the stall, the tape is ready and your playlist is on.
+                Walk in with your team. Fresh towels folded, cold drinks ready and your playlist is on.
               </p>
             </div>
 
@@ -159,7 +159,7 @@ export default function ExperiencePage() {
                 “A final score worth keeping.”
               </p>
               <p className="text-xs text-brand-muted leading-relaxed">
-                Relive it the next morning with the team photo, a final-score graphic and clips for the group chat.
+                Relive it the next morning with highlight clips, verified scores and game footage for the group chat.
               </p>
             </div>
           </div>
@@ -255,7 +255,7 @@ export default function ExperiencePage() {
                   Early April 2027 · Open, 40+, 50+ and 60+
                 </p>
                 <p className="text-xs text-slate-300 leading-relaxed mb-6 font-sans">
-                  Three guaranteed games, strict divisions, certified refs and your name above the stall.
+                  Three guaranteed games, strict divisions, certified refs and the pro dressing room experience.
                 </p>
               </div>
               <div className="space-y-3">

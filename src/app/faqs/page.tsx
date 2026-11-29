@@ -37,12 +37,12 @@ export default function FAQsPage() {
     },
     {
       q: "What do teammates receive?",
-      a: "Every team gets dressing rooms with custom nameplates, essentials tape station, fresh cold towels, certified referees, digital scorekeeping, post-game result graphics, and high-res team photos delivered within 72 hours.",
+      a: "Every team gets dressing rooms with fresh cold towels, pregame music, certified referees, digital scorekeeping, and highlight clips delivered to your phone.",
       link: { href: "/experience", label: "See the Full Experience" },
     },
     {
       q: "What is Veddie?",
-      a: "Veddie runs men's hockey events in the GTA set up the way the pros have it: your name on the stall, real refs, real standings and a final score worth keeping. First up are the Veddie Invitational in early April 2027 and the Champions Cup in late April in Richmond Hill.",
+      a: "Veddie runs men's hockey events in the GTA set up the way the pros have it: fresh towels, real refs, real standings and a final score worth keeping. First up are the Veddie Invitational in early April 2027 and the Champions Cup in late April in Richmond Hill.",
       link: { href: "/our-story", label: "Read Our Story" },
     },
     {
