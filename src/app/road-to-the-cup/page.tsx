@@ -74,7 +74,7 @@ export default function RoadToTheCupPage() {
                 Veddie Champions Cup — Qualification Watch
               </h2>
               <p className="text-xs text-brand-muted font-sans">
-                Official Audit Report · Updated November 27, 2026
+                Official Audit Report · Updated December 2, 2026
               </p>
             </div>
           </div>
