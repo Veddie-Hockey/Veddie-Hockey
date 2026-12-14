@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Calendar, Trophy, ArrowRight, Shield, Clock, MapPin } from "lucide-react";
+import { Calendar, Trophy, ArrowRight, CheckCircle2, Shield, Clock, MapPin } from "lucide-react";
 import LeadCaptureForm from "@/components/LeadCaptureForm";
 import ShareToCaptainButton from "@/components/ShareToCaptainButton";
 
@@ -72,13 +72,13 @@ export default function TournamentsPage() {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-brand-border/60 pb-6">
               <div>
                 <span className="text-xs font-black uppercase tracking-wider px-3 py-1 rounded bg-brand-accent text-brand-navy inline-block mb-3">
-                  Early April 2027
+                  FRIDAY APRIL 16 - SATURDAY APRIL 17
                 </span>
                 <h3 className="text-3xl sm:text-4xl font-athletic text-brand-cream font-black">
-                  Veddie Invitational · Early April 2027
+                  VEDDIE HOCKEY INVITATIONAL
                 </h3>
                 <p className="text-sm font-bold text-brand-cream/90 mt-1">
-                  Three guaranteed games. Open, 40+, 50+ and 60+ divisions.
+                  Division 1: 35+ &nbsp;|&nbsp; Division 2: 35+ (anyone born in 1992 or earlier)
                 </p>
               </div>
 
@@ -99,29 +99,120 @@ export default function TournamentsPage() {
                 <span className="text-[10px] font-bold uppercase tracking-wider text-brand-accent block mb-1">
                   Venue & Location
                 </span>
-                <p className="text-brand-cream font-semibold text-sm">Richmond Hill / GTA</p>
-                <p className="mt-0.5">Twin-pad premier facility</p>
+                <p className="text-brand-cream font-semibold text-sm">Honey and Barry Memorial Arena</p>
+                <p className="mt-0.5">Richmond Hill / GTA</p>
               </div>
               <div className="p-4 rounded-xl bg-brand-navy/60 border border-brand-border">
                 <span className="text-[10px] font-bold uppercase tracking-wider text-brand-accent block mb-1">
                   Guaranteed Games
                 </span>
-                <p className="text-brand-cream font-semibold text-sm">3 Games Guaranteed</p>
+                <p className="text-brand-cream font-semibold text-sm">3 games for each team</p>
                 <p className="mt-0.5">Round robin + playoffs</p>
               </div>
               <div className="p-4 rounded-xl bg-brand-navy/60 border border-brand-border">
                 <span className="text-[10px] font-bold uppercase tracking-wider text-brand-accent block mb-1">
                   Offered Divisions
                 </span>
-                <p className="text-brand-cream font-semibold text-sm">Open, 40+, 50+, 60+</p>
-                <p className="mt-0.5">D1 through D4 flights</p>
+                <p className="text-brand-cream font-semibold text-sm">Division 1: 35+</p>
+                <p className="text-brand-cream font-semibold text-sm mt-0.5">Division 2: 35+</p>
               </div>
               <div className="p-4 rounded-xl bg-brand-navy/60 border border-brand-border">
                 <span className="text-[10px] font-bold uppercase tracking-wider text-brand-accent block mb-1">
                   Entry Deadlines
                 </span>
-                <p className="text-brand-cream font-semibold text-sm">Rolling by Division</p>
-                <p className="mt-0.5">Rosters due 14 days prior</p>
+                <p className="text-brand-cream font-semibold text-sm">April 1st</p>
+                <p className="mt-0.5">If after deadline, enquire within</p>
+              </div>
+            </div>
+
+            {/* WHAT'S INCLUDED: The Room, The Game, The Coverage */}
+            <div className="pt-6 border-t border-brand-border/60">
+              <h4 className="text-lg font-athletic text-brand-cream font-bold mb-6">
+                What’s Included: The Full Pro Treatment
+              </h4>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                {/* The Room */}
+                <div className="p-6 rounded-2xl bg-brand-navy/60 border border-brand-border">
+                  <span className="text-xs font-bold uppercase tracking-wider text-brand-accent block mb-2 font-athletic">
+                    The Room
+                  </span>
+                  <ul className="space-y-2 text-xs text-slate-300 font-sans">
+                    <li className="flex items-center gap-2">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-brand-accent shrink-0" />
+                      <span>Room ready before team arrival</span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-brand-accent shrink-0" />
+                      <span>Tape & essentials station ready</span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-brand-accent shrink-0" />
+                      <span>Clean towel after Game 1 & Game 3</span>
+                    </li>
+                  </ul>
+                </div>
+
+                {/* The Game */}
+                <div className="p-6 rounded-2xl bg-brand-navy/60 border border-brand-border">
+                  <span className="text-xs font-bold uppercase tracking-wider text-brand-accent block mb-2 font-athletic">
+                    The Game
+                  </span>
+                  <ul className="space-y-2 text-xs text-slate-300 font-sans">
+                    <li className="flex items-center gap-2">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-brand-accent shrink-0" />
+                      <span>Two certified refs & scorekeeper</span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-brand-accent shrink-0" />
+                      <span>All players must be born 1992 or earlier</span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-brand-accent shrink-0" />
+                      <span>Warm-up pucks provided on ice</span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-brand-accent shrink-0" />
+                      <span>Live online stats and standings</span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-brand-accent shrink-0" />
+                      <span>Three Stars post-game recognition</span>
+                    </li>
+                  </ul>
+                </div>
+
+                {/* The Coverage */}
+                <div className="p-6 rounded-2xl bg-brand-navy/60 border border-brand-border">
+                  <span className="text-xs font-bold uppercase tracking-wider text-brand-accent block mb-2 font-athletic">
+                    The Coverage
+                  </span>
+                  <ul className="space-y-2 text-xs text-slate-300 font-sans">
+                    <li className="flex items-center gap-2">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-brand-accent shrink-0" />
+                      <span>High-resolution team photo</span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-brand-accent shrink-0" />
+                      <span>Digital final-score graphic (72h)</span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-brand-accent shrink-0" />
+                      <span>Highlights for the group chat</span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-brand-accent shrink-0" />
+                      <span>Division championship trophy</span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-brand-accent shrink-0" />
+                      <span>Player of the game medals per team per game</span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-brand-accent shrink-0" />
+                      <span>Pizza party after last game</span>
+                    </li>
+                  </ul>
+                </div>
               </div>
             </div>
           </div>
@@ -159,7 +250,7 @@ export default function TournamentsPage() {
             Get Invitational Details
           </h2>
           <p className="text-sm text-brand-muted font-sans">
-            Tell us about your team. We check team placement and reply within 2 business days. No payment today.
+            Welcome to VEDDIE HOCKEY 35+ Invitational Tournament. Please fill out the tournament application below.
           </p>
         </div>
 

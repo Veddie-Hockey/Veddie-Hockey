@@ -45,7 +45,7 @@ export default function LeadCaptureForm({
     name: "",
     email: "",
     city: "",
-    ageCategory: "Open 18+",
+    ageCategory: type === "tournaments" ? "Division 1: 35+" : "Open 18+",
     skillLevel: "D2 — Competitive",
     anythingElse: "",
     marketingConsent: false,
@@ -588,58 +588,76 @@ export default function LeadCaptureForm({
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            {type === "tournaments" ? (
               <div>
                 <label className="block text-xs font-semibold uppercase tracking-wider text-brand-cream mb-1.5">
-                  Preferred City / Area {type !== "cup" && type !== "tournaments" && <span className="text-brand-accent">*</span>}
-                </label>
-                <input
-                  type="text"
-                  name="city"
-                  value={formData.city}
-                  onChange={handleChange}
-                  required={type !== "cup" && type !== "tournaments"}
-                  placeholder="e.g. GTA / Kitchener"
-                  className="w-full px-3.5 py-2.5 rounded-lg bg-brand-card border border-brand-border text-brand-cream text-sm focus:outline-none focus:border-brand-accent"
-                />
-              </div>
-              <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-brand-cream mb-1.5">
-                  Age Category {(type === "cup" || type === "tournaments") && <span className="text-brand-accent">*</span>}
+                  Division <span className="text-brand-accent">*</span>
                 </label>
                 <select
                   name="ageCategory"
                   value={formData.ageCategory}
                   onChange={handleChange}
-                  required={type === "cup" || type === "tournaments"}
+                  required
                   className="w-full px-3.5 py-2.5 rounded-lg bg-brand-card border border-brand-border text-brand-cream text-sm focus:outline-none focus:border-brand-accent"
                 >
-                  <option value="Open 18+">Open 18+</option>
-                  <option value="40+">40+</option>
-                  <option value="50+">50+</option>
-                  <option value="60+">60+</option>
-                  <option value="Not sure">Not sure</option>
+                  <option value="Division 1: 35+">Division 1: 35+</option>
+                  <option value="Division 2: 35+">Division 2: 35+</option>
                 </select>
               </div>
-              <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-brand-cream mb-1.5">
-                  Skill Level {(type === "cup" || type === "tournaments") && <span className="text-brand-accent">*</span>}
-                </label>
-                <select
-                  name="skillLevel"
-                  value={formData.skillLevel}
-                  onChange={handleChange}
-                  required={type === "cup" || type === "tournaments"}
-                  className="w-full px-3.5 py-2.5 rounded-lg bg-brand-card border border-brand-border text-brand-cream text-sm focus:outline-none focus:border-brand-accent"
-                >
-                  <option value="D1 — Elite">D1 — Elite</option>
-                  <option value="D2 — Competitive">D2 — Competitive</option>
-                  <option value="D3 — Intermediate">D3 — Intermediate</option>
-                  <option value="D4 — Recreational">D4 — Recreational</option>
-                  <option value="Not sure">Not sure</option>
-                </select>
+            ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div>
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-brand-cream mb-1.5">
+                    Preferred City / Area {type !== "cup" && <span className="text-brand-accent">*</span>}
+                  </label>
+                  <input
+                    type="text"
+                    name="city"
+                    value={formData.city}
+                    onChange={handleChange}
+                    required={type !== "cup"}
+                    placeholder="e.g. GTA / Kitchener"
+                    className="w-full px-3.5 py-2.5 rounded-lg bg-brand-card border border-brand-border text-brand-cream text-sm focus:outline-none focus:border-brand-accent"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-brand-cream mb-1.5">
+                    Age Category {type === "cup" && <span className="text-brand-accent">*</span>}
+                  </label>
+                  <select
+                    name="ageCategory"
+                    value={formData.ageCategory}
+                    onChange={handleChange}
+                    required={type === "cup"}
+                    className="w-full px-3.5 py-2.5 rounded-lg bg-brand-card border border-brand-border text-brand-cream text-sm focus:outline-none focus:border-brand-accent"
+                  >
+                    <option value="Open 18+">Open 18+</option>
+                    <option value="40+">40+</option>
+                    <option value="50+">50+</option>
+                    <option value="60+">60+</option>
+                    <option value="Not sure">Not sure</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-brand-cream mb-1.5">
+                    Skill Level {type === "cup" && <span className="text-brand-accent">*</span>}
+                  </label>
+                  <select
+                    name="skillLevel"
+                    value={formData.skillLevel}
+                    onChange={handleChange}
+                    required={type === "cup"}
+                    className="w-full px-3.5 py-2.5 rounded-lg bg-brand-card border border-brand-border text-brand-cream text-sm focus:outline-none focus:border-brand-accent"
+                  >
+                    <option value="D1 — Elite">D1 — Elite</option>
+                    <option value="D2 — Competitive">D2 — Competitive</option>
+                    <option value="D3 — Intermediate">D3 — Intermediate</option>
+                    <option value="D4 — Recreational">D4 — Recreational</option>
+                    <option value="Not sure">Not sure</option>
+                  </select>
+                </div>
               </div>
-            </div>
+            )}
 
             {/* Champions Cup Specific Fields */}
             {type === "cup" && (
@@ -816,98 +834,36 @@ export default function LeadCaptureForm({
 
             {/* Tournaments Specific Fields */}
             {type === "tournaments" && (
-              <>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-brand-cream mb-1.5">
-                      Team Name <span className="text-brand-accent">*</span>
-                    </label>
-                    <input
-                      type="text"
-                      name="teamName"
-                      value={formData.teamName}
-                      onChange={handleChange}
-                      required
-                      placeholder="Your team name"
-                      className="w-full px-3.5 py-2.5 rounded-lg bg-brand-card border border-brand-border text-brand-cream text-sm focus:outline-none focus:border-brand-accent"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-brand-cream mb-1.5">
-                      Enquiring As
-                    </label>
-                    <select
-                      name="enquiryType"
-                      value={formData.enquiryType}
-                      onChange={handleChange}
-                      className="w-full px-3.5 py-2.5 rounded-lg bg-brand-card border border-brand-border text-brand-cream text-sm focus:outline-none focus:border-brand-accent"
-                    >
-                      <option value="Team">Team Captain</option>
-                      <option value="Individual player">Roster Member</option>
-                    </select>
-                  </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-brand-cream mb-1.5">
+                    Team Name <span className="text-brand-accent">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    name="teamName"
+                    value={formData.teamName}
+                    onChange={handleChange}
+                    required
+                    placeholder="Your team name"
+                    className="w-full px-3.5 py-2.5 rounded-lg bg-brand-card border border-brand-border text-brand-cream text-sm focus:outline-none focus:border-brand-accent"
+                  />
                 </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-brand-cream mb-1.5">
-                      Preferred Dates or Months (Optional)
-                    </label>
-                    <input
-                      type="text"
-                      name="preferredDates"
-                      value={formData.preferredDates}
-                      onChange={handleChange}
-                      placeholder="e.g. Early April 2027"
-                      className="w-full px-3.5 py-2.5 rounded-lg bg-brand-card border border-brand-border text-brand-cream text-sm focus:outline-none focus:border-brand-accent"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-brand-cream mb-1.5">
-                      Preferred Destination (Optional)
-                    </label>
-                    <input
-                      type="text"
-                      name="preferredDestination"
-                      value={formData.preferredDestination}
-                      onChange={handleChange}
-                      placeholder="e.g. Richmond Hill, GTA"
-                      className="w-full px-3.5 py-2.5 rounded-lg bg-brand-card border border-brand-border text-brand-cream text-sm focus:outline-none focus:border-brand-accent"
-                    />
-                  </div>
+                <div>
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-brand-cream mb-1.5">
+                    Enquiring As
+                  </label>
+                  <select
+                    name="enquiryType"
+                    value={formData.enquiryType}
+                    onChange={handleChange}
+                    className="w-full px-3.5 py-2.5 rounded-lg bg-brand-card border border-brand-border text-brand-cream text-sm focus:outline-none focus:border-brand-accent"
+                  >
+                    <option value="Team">Team Captain</option>
+                    <option value="Individual player">Roster Member</option>
+                  </select>
                 </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-brand-cream mb-1.5">
-                      Would your team consider a weekly league?
-                    </label>
-                    <select
-                      name="leagueInterest"
-                      value={formData.leagueInterest}
-                      onChange={handleChange}
-                      className="w-full px-3.5 py-2.5 rounded-lg bg-brand-card border border-brand-border text-brand-cream text-sm focus:outline-none focus:border-brand-accent"
-                    >
-                      <option value="Yes, definitely">Yes, definitely</option>
-                      <option value="Maybe / depending on night">Maybe / depending on night</option>
-                      <option value="Tournaments only">Tournaments only</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-brand-cream mb-1.5">
-                      Preferred League Night (Optional)
-                    </label>
-                    <input
-                      type="text"
-                      name="preferredLeagueNight"
-                      value={formData.preferredLeagueNight}
-                      onChange={handleChange}
-                      placeholder="e.g. Thursdays, Sunday evenings"
-                      className="w-full px-3.5 py-2.5 rounded-lg bg-brand-card border border-brand-border text-brand-cream text-sm focus:outline-none focus:border-brand-accent"
-                    />
-                  </div>
-                </div>
-              </>
+              </div>
             )}
 
             {/* Contest Specific Fields */}
