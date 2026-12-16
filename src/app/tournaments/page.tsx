@@ -3,6 +3,8 @@ import Link from "next/link";
 import { Calendar, Trophy, ArrowRight, CheckCircle2, Shield, Clock, MapPin } from "lucide-react";
 import LeadCaptureForm from "@/components/LeadCaptureForm";
 import ShareToCaptainButton from "@/components/ShareToCaptainButton";
+import { invitationalEmail, invitationalLocation } from "@/lib/invitational";
+import styles from "./invitational.module.css";
 
 export const metadata: Metadata = {
   title: "The Veddie Invitational",
@@ -19,7 +21,7 @@ export default function TournamentsPage() {
   ];
 
   return (
-    <div className="flex flex-col">
+    <div className={`flex flex-col ${styles.invitational}`}>
       {/* HERO */}
       <section className="relative min-h-[60vh] flex items-center justify-center bg-gradient-to-b from-brand-navy via-brand-surface to-brand-navy border-b border-brand-border px-4 sm:px-6 lg:px-8 py-20 text-center">
         <div className="max-w-4xl mx-auto">
@@ -68,8 +70,8 @@ export default function TournamentsPage() {
           </div>
 
           {/* Featured Tournament Card: The Veddie Invitational */}
-          <div className="bg-[#0b203a] border-2 border-[#1c3f6e] rounded-3xl p-8 sm:p-12 shadow-2xl space-y-8">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-brand-border/60 pb-6">
+          <div className="bg-[#0b203a] border-2 border-[#1c3f6e] rounded-3xl p-6 sm:p-12 shadow-2xl space-y-8">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-brand-border/60 pb-6">
               <div>
                 <span className="text-xs font-black uppercase tracking-wider px-3 py-1 rounded bg-brand-accent text-brand-navy inline-block mb-3">
                   FRIDAY APRIL 16 - SATURDAY APRIL 17
@@ -94,20 +96,19 @@ export default function TournamentsPage() {
             </div>
 
             {/* Event Specs Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-xs text-brand-muted">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1fr_0.9fr_0.9fr_1.2fr] gap-6 text-xs text-brand-muted">
               <div className="p-4 rounded-xl bg-brand-navy/60 border border-brand-border">
                 <span className="text-[10px] font-bold uppercase tracking-wider text-brand-accent block mb-1">
                   Venue & Location
                 </span>
                 <p className="text-brand-cream font-semibold text-sm">Honey and Barry Memorial Arena</p>
-                <p className="mt-0.5">Richmond Hill / GTA</p>
+                <p className="mt-0.5">{invitationalLocation}</p>
               </div>
               <div className="p-4 rounded-xl bg-brand-navy/60 border border-brand-border">
                 <span className="text-[10px] font-bold uppercase tracking-wider text-brand-accent block mb-1">
                   Guaranteed Games
                 </span>
                 <p className="text-brand-cream font-semibold text-sm">3 games for each team</p>
-                <p className="mt-0.5">Round robin + playoffs</p>
               </div>
               <div className="p-4 rounded-xl bg-brand-navy/60 border border-brand-border">
                 <span className="text-[10px] font-bold uppercase tracking-wider text-brand-accent block mb-1">
@@ -122,6 +123,12 @@ export default function TournamentsPage() {
                 </span>
                 <p className="text-brand-cream font-semibold text-sm">April 1st</p>
                 <p className="mt-0.5">If after deadline, enquire within</p>
+                <a
+                  href={`mailto:${invitationalEmail}`}
+                  className="mt-1 inline-block max-w-full break-words text-brand-cream underline underline-offset-2 hover:text-brand-accent"
+                >
+                  {invitationalEmail}
+                </a>
               </div>
             </div>
 
@@ -143,7 +150,7 @@ export default function TournamentsPage() {
                     </li>
                     <li className="flex items-center gap-2">
                       <CheckCircle2 className="w-3.5 h-3.5 text-brand-accent shrink-0" />
-                      <span>Tape & essentials station ready</span>
+                      <span>Pregame Package: Tape / Bars / Drinks</span>
                     </li>
                     <li className="flex items-center gap-2">
                       <CheckCircle2 className="w-3.5 h-3.5 text-brand-accent shrink-0" />
@@ -209,7 +216,7 @@ export default function TournamentsPage() {
                     </li>
                     <li className="flex items-center gap-2">
                       <CheckCircle2 className="w-3.5 h-3.5 text-brand-accent shrink-0" />
-                      <span>Pizza party after last game</span>
+                      <span>Pizza party</span>
                     </li>
                   </ul>
                 </div>
@@ -246,8 +253,8 @@ export default function TournamentsPage() {
           <span className="text-xs font-bold uppercase tracking-wider text-brand-accent block mb-2">
             Priority Entry
           </span>
-          <h2 className="text-3xl sm:text-5xl font-athletic text-brand-cream tracking-tight mb-2 font-black">
-            Get Invitational Details
+          <h2 className="text-3xl sm:text-4xl font-athletic text-brand-cream tracking-tight mb-2 font-black">
+            VEDDIE HOCKEY Invitational Application
           </h2>
           <p className="text-sm text-brand-muted font-sans">
             Welcome to VEDDIE HOCKEY 35+ Invitational Tournament. Please fill out the tournament application below.
@@ -257,8 +264,7 @@ export default function TournamentsPage() {
         <LeadCaptureForm
           type="tournaments"
           hideHeading={true}
-          buttonText="Get Invitational Details"
-          microcopy="We check team placement and reply within 2 business days. No payment today."
+          buttonText="Complete Application"
         />
       </section>
     </div>

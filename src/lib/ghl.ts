@@ -130,7 +130,7 @@ export async function sendLeadToGHL(lead: LeadPayload) {
     // 2. Attach detailed notes to contact if contact was created/found
     if (contactId && detailLines.length > 0) {
       try {
-        await fetch(`https://services.leadconnectorhq.com/contacts/${contactId}/notes`, {
+        const note = await fetch(`https://services.leadconnectorhq.com/contacts/${contactId}/notes`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -141,12 +141,17 @@ export async function sendLeadToGHL(lead: LeadPayload) {
             body: detailLines.join("\n"),
           }),
         });
+        if (!note.ok && lead.type === "tournaments") {
+          console.error("[GHL] Application note rejected:", note.status);
+          return { success: false };
+        }
       } catch (noteErr) {
         console.error("[GHL] Error attaching note to contact:", noteErr);
+        if (lead.type === "tournaments") return { success: false };
       }
     }
 
-    return { success: true, contactId };
+    return { success: lead.type !== "tournaments" || Boolean(contactId), contactId };
   } catch (err: any) {
     console.error("[GHL] Network/Request exception:", err?.message || err);
     return { success: false, error: err?.message };

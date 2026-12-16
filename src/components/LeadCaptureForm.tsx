@@ -1,7 +1,8 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
+import { invitationalEmail, invitationalEmailPattern, invitationalRoles, teamChatPoll } from "@/lib/invitational";
 import { CheckCircle2, AlertCircle, Loader2, Copy, Check, Share2 } from "lucide-react";
 
 export type FormType =
@@ -39,6 +40,17 @@ export default function LeadCaptureForm({
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [pollCopied, setPollCopied] = useState(false);
+  const [copyFailed, setCopyFailed] = useState(false);
+  const [noLeague, setNoLeague] = useState(false);
+  const confirmation = useRef<HTMLHeadingElement>(null);
+  const isInvitational = type === "tournaments";
+
+  useEffect(() => {
+    if (submitted && isInvitational) {
+      confirmation.current?.focus({ preventScroll: true });
+      confirmation.current?.scrollIntoView({ block: "center", behavior: "instant" });
+    }
+  }, [submitted, isInvitational]);
 
   // Form State
   const [formData, setFormData] = useState({
@@ -96,7 +108,8 @@ export default function LeadCaptureForm({
       if (ev || age || skill || topic) {
         setFormData((prev) => {
           const updates: Record<string, any> = {};
-          if (age) updates.ageCategory = age;
+          // The divisions page passes age groups, but the Invitational has its own two divisions.
+          if (age && type !== "tournaments") updates.ageCategory = age;
           if (skill) {
             if (skill === "D1") updates.skillLevel = "D1 — Elite";
             else if (skill === "D2") updates.skillLevel = "D2 — Competitive";
@@ -139,6 +152,7 @@ export default function LeadCaptureForm({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (loading) return;
     setError(null);
 
     // Validation
@@ -146,7 +160,7 @@ export default function LeadCaptureForm({
       setError("Please enter your name.");
       return;
     }
-    if (!formData.email.trim() || !formData.email.includes("@")) {
+    if (type === "tournaments" ? !invitationalEmailPattern.test(formData.email.trim()) : !formData.email.includes("@")) {
       setError("Please enter a valid email address.");
       return;
     }
@@ -162,6 +176,17 @@ export default function LeadCaptureForm({
       }
     }
 
+    if (type === "tournaments") {
+      if (!formData.teamName.trim()) {
+        setError("Please enter your team name.");
+        return;
+      }
+      if (!noLeague && !formData.homeLeague.trim()) {
+        setError("Enter your league name or check that you don't play in a league.");
+        return;
+      }
+    }
+
     setLoading(true);
 
     try {
@@ -171,10 +196,11 @@ export default function LeadCaptureForm({
         body: JSON.stringify({
           type,
           ...formData,
+          ...(type === "tournaments" && { noLeague }),
         }),
       });
 
-      if (!response.ok) {
+      if (!response.ok || (isInvitational && (await response.json()).success !== true)) {
         throw new Error("Failed to submit form");
       }
 
@@ -182,8 +208,11 @@ export default function LeadCaptureForm({
       setSubmitted(true);
     } catch (err) {
       console.error("Submission error:", err);
-      // Fallback to success for user experience while logging error
       setLoading(false);
+      if (type === "tournaments") {
+        setError(`We couldn't confirm your application. Please try again or email ${invitationalEmail}.`);
+        return;
+      }
       setSubmitted(true);
     }
   };
@@ -231,7 +260,11 @@ export default function LeadCaptureForm({
         <div className="w-16 h-16 bg-brand-accent/20 rounded-full flex items-center justify-center mx-auto mb-5 text-brand-accent">
           <CheckCircle2 className="w-10 h-10" />
         </div>
-        <h3 className="text-2xl font-athletic text-brand-cream tracking-tight mb-3">
+        <h3
+          ref={confirmation}
+          tabIndex={isInvitational ? -1 : undefined}
+          className="text-2xl font-athletic text-brand-cream tracking-tight mb-3"
+        >
           {successHeadline}
         </h3>
         <p className="text-brand-muted text-sm leading-relaxed mb-6">{successBody}</p>
@@ -239,20 +272,25 @@ export default function LeadCaptureForm({
         {/* Tournaments Captain Chat Poll Helper */}
         {type === "tournaments" && (
           <div className="mb-6 p-4 rounded-xl bg-brand-card border border-brand-border text-left">
-            <div className="flex items-center justify-between mb-2">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
               <span className="text-[11px] font-bold uppercase tracking-wider text-brand-accent">
                 Team Chat Poll (Copy & Paste)
               </span>
               <button
                 type="button"
-                onClick={() => {
-                  navigator.clipboard.writeText(
-                    "April 2027 · Richmond Hill · 3 games guaranteed + pro room. Who's in? Let me know by Friday."
-                  );
-                  setPollCopied(true);
-                  setTimeout(() => setPollCopied(false), 2000);
+                onClick={async () => {
+                  try {
+                    await navigator.clipboard.writeText(teamChatPoll);
+                    setCopyFailed(false);
+                    setPollCopied(true);
+                    setTimeout(() => setPollCopied(false), 2000);
+                  } catch {
+                    setPollCopied(false);
+                    setCopyFailed(true);
+                  }
                 }}
-                className="text-xs font-bold text-brand-cream hover:text-brand-accent flex items-center gap-1 transition-colors"
+                aria-live="polite"
+                className="min-h-8 text-xs font-bold text-brand-cream hover:text-brand-accent flex items-center gap-1 transition-colors"
               >
                 {pollCopied ? (
                   <>
@@ -267,8 +305,13 @@ export default function LeadCaptureForm({
                 )}
               </button>
             </div>
+            {copyFailed && (
+              <p role="status" className="mb-2 text-xs text-brand-cream">
+                Select the poll below and copy it manually.
+              </p>
+            )}
             <p className="text-xs font-mono text-slate-200 bg-brand-surface p-2.5 rounded-lg border border-brand-border/80 select-all">
-              "April 2027 · Richmond Hill · 3 games guaranteed + pro room. Who's in? Let me know by Friday."
+              &quot;{teamChatPoll}&quot;
             </p>
           </div>
         )}
@@ -338,10 +381,6 @@ export default function LeadCaptureForm({
     headline = "Get the Captain’s Package.";
     intro = "Tell us about your squad. Open, 40+, 50+ and 60+. Includes date, rink, price breakdown and team-chat poll graphic.";
     submitButtonText = buttonText || "Get the Captain's Package";
-    microDisclaimer =
-      microcopy !== undefined
-        ? microcopy
-        : "We check team placement and reply within 2 business days. No payment today.";
   } else if (type === "contest") {
     headline = "Win Your Team a Weekend at the Invitational.";
     intro =
@@ -379,7 +418,7 @@ export default function LeadCaptureForm({
         </div>
       )}
 
-      {error && (
+      {error && type !== "tournaments" && (
         <div className="mb-5 p-3 rounded-lg bg-brand-red/10 border border-brand-red/30 flex items-center gap-2 text-brand-red text-xs">
           <AlertCircle className="w-4 h-4 shrink-0" />
           <span>{error}</span>
@@ -559,12 +598,15 @@ export default function LeadCaptureForm({
           <>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-brand-cream mb-1.5">
+                <label htmlFor={isInvitational ? "invitational-name" : undefined} className="block text-xs font-semibold uppercase tracking-wider text-brand-cream mb-1.5">
                   Name <span className="text-brand-accent">*</span>
                 </label>
                 <input
                   type="text"
                   name="name"
+                  id={isInvitational ? "invitational-name" : undefined}
+                  autoComplete={isInvitational ? "name" : undefined}
+                  maxLength={type === "tournaments" ? 200 : undefined}
                   value={formData.name}
                   onChange={handleChange}
                   required
@@ -573,12 +615,15 @@ export default function LeadCaptureForm({
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-brand-cream mb-1.5">
+                <label htmlFor={isInvitational ? "invitational-email" : undefined} className="block text-xs font-semibold uppercase tracking-wider text-brand-cream mb-1.5">
                   Email <span className="text-brand-accent">*</span>
                 </label>
                 <input
                   type="email"
                   name="email"
+                  id={isInvitational ? "invitational-email" : undefined}
+                  autoComplete={isInvitational ? "email" : undefined}
+                  maxLength={type === "tournaments" ? 254 : undefined}
                   value={formData.email}
                   onChange={handleChange}
                   required
@@ -590,10 +635,11 @@ export default function LeadCaptureForm({
 
             {type === "tournaments" ? (
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-brand-cream mb-1.5">
+                <label htmlFor="invitational-division" className="block text-xs font-semibold uppercase tracking-wider text-brand-cream mb-1.5">
                   Division <span className="text-brand-accent">*</span>
                 </label>
                 <select
+                  id="invitational-division"
                   name="ageCategory"
                   value={formData.ageCategory}
                   onChange={handleChange}
@@ -836,31 +882,65 @@ export default function LeadCaptureForm({
             {type === "tournaments" && (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-brand-cream mb-1.5">
+                  <label htmlFor="invitational-team" className="block text-xs font-semibold uppercase tracking-wider text-brand-cream mb-1.5">
                     Team Name <span className="text-brand-accent">*</span>
                   </label>
                   <input
+                    id="invitational-team"
                     type="text"
                     name="teamName"
                     value={formData.teamName}
                     onChange={handleChange}
                     required
+                    maxLength={150}
                     placeholder="Your team name"
                     className="w-full px-3.5 py-2.5 rounded-lg bg-brand-card border border-brand-border text-brand-cream text-sm focus:outline-none focus:border-brand-accent"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-brand-cream mb-1.5">
+                  <label htmlFor="invitational-league" className="block text-xs font-semibold uppercase tracking-wider text-brand-cream mb-1.5">
+                    League Name {!noLeague && <span className="text-brand-accent">*</span>}
+                  </label>
+                  <input
+                    id="invitational-league"
+                    type="text"
+                    name="homeLeague"
+                    value={formData.homeLeague}
+                    onChange={handleChange}
+                    required={!noLeague}
+                    disabled={noLeague}
+                    maxLength={150}
+                    placeholder="Your league name"
+                    className="w-full px-3.5 py-2.5 rounded-lg bg-brand-card border border-brand-border text-brand-cream text-sm focus:outline-none focus:border-brand-accent disabled:opacity-50"
+                  />
+                  <label className="mt-2 flex items-center gap-2 text-xs text-brand-cream cursor-pointer">
+                    <input
+                      type="checkbox"
+                      name="noLeague"
+                      checked={noLeague}
+                      onChange={(event) => {
+                        setNoLeague(event.target.checked);
+                        setFormData((prev) => ({ ...prev, homeLeague: "" }));
+                      }}
+                      className="h-4 w-4 accent-brand-accent"
+                    />
+                    We don’t play in a league
+                  </label>
+                </div>
+                <div className="sm:col-span-2">
+                  <label htmlFor="invitational-role" className="block text-xs font-semibold uppercase tracking-wider text-brand-cream mb-1.5">
                     Enquiring As
                   </label>
                   <select
+                    id="invitational-role"
                     name="enquiryType"
                     value={formData.enquiryType}
                     onChange={handleChange}
                     className="w-full px-3.5 py-2.5 rounded-lg bg-brand-card border border-brand-border text-brand-cream text-sm focus:outline-none focus:border-brand-accent"
                   >
-                    <option value="Team">Team Captain</option>
-                    <option value="Individual player">Roster Member</option>
+                    {invitationalRoles.map(({ value, label }) => (
+                      <option key={value} value={value}>{label}</option>
+                    ))}
                   </select>
                 </div>
               </div>
@@ -1003,11 +1083,13 @@ export default function LeadCaptureForm({
 
             {/* Optional shared field */}
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-brand-cream mb-1.5">
+              <label htmlFor={isInvitational ? "invitational-notes" : undefined} className="block text-xs font-semibold uppercase tracking-wider text-brand-cream mb-1.5">
                 Anything else we should know? (Optional)
               </label>
               <textarea
                 name="anythingElse"
+                id={isInvitational ? "invitational-notes" : undefined}
+                maxLength={type === "tournaments" ? 5000 : undefined}
                 rows={2}
                 value={formData.anythingElse}
                 onChange={handleChange}
@@ -1066,6 +1148,9 @@ export default function LeadCaptureForm({
 
         {/* Submit Button */}
         <div className="pt-2">
+          {type === "tournaments" && error && (
+            <p role="alert" className="mb-3 break-words text-sm text-brand-cream">{error}</p>
+          )}
           <button
             type="submit"
             disabled={loading}

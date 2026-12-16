@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import fs from "fs";
 import path from "path";
 import { sendLeadToGHL } from "@/lib/ghl";
+import { emailApplication, parseApplication } from "@/lib/invitational-application";
 
 const leadsFilePath = path.join(process.cwd(), "src", "data", "leads.json");
 const tmpLeadsFilePath = path.join("/tmp", "leads.json");
@@ -64,6 +65,13 @@ export async function GET(request: Request) {
 export async function POST(request: Request) {
   try {
     const body = await request.json();
+    const application = body.type === "tournaments" ? parseApplication(body) : null;
+    if (body.type === "tournaments" && !application) {
+      return NextResponse.json(
+        { success: false, error: "Please check the application fields and league selection." },
+        { status: 400 }
+      );
+    }
 
     if (!body.email && !body.name) {
       return NextResponse.json(
@@ -76,18 +84,24 @@ export async function POST(request: Request) {
       id: `lead_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`,
       createdAt: new Date().toISOString(),
       status: "New",
-      ...body,
+      ...(application ?? body),
     };
 
     const currentLeads = getStoredLeads();
     currentLeads.unshift(newLead);
     saveLeads(currentLeads);
 
-    // Sync lead to GoHighLevel (GHL) - awaited so serverless Lambdas (Vercel) don't cut off requests
-    try {
-      await sendLeadToGHL(newLead);
-    } catch (err) {
+    // Await both deliveries before the serverless invocation ends.
+    const sync = sendLeadToGHL(newLead).catch((err) => {
       console.error("[GHL] Sync error:", err);
+      return { success: false };
+    });
+    const [crm, emailed] = await Promise.all([sync, application && emailApplication(application)]);
+    if (application && !emailed && !crm.success) {
+      return NextResponse.json(
+        { success: false, error: "Could not confirm application delivery." },
+        { status: 503 }
+      );
     }
 
     return NextResponse.json({

@@ -1,0 +1,32 @@
+/* Keep contrast and touch adjustments local to the Invitational. */
+.invitational :global(.text-brand-accent),
+.invitational a[href^="mailto:"]:hover {
+  color: #ff5261;
+}
+
+.invitational :is(:global(.bg-brand-red), :global(.bg-brand-accent)) {
+  background-color: #ff3448;
+}
+
+.invitational :is(a, button):is(:global(.bg-brand-red), :global(.bg-brand-accent)):hover {
+  background-color: #ff5261;
+}
+
+.invitational form p {
+  color: #aebed1;
+}
+
+.invitational :is(input, select, textarea, button, a) {
+  scroll-margin-top: 6rem;
+}
+
+.invitational :focus-visible {
+  outline: 2px solid #f7ecd6;
+  outline-offset: 3px;
+}
+
+@media (max-width: 767px) {
+  .invitational form :is(input:not([type="checkbox"]), select, textarea) {
+    font-size: 1rem;
+  }
+}
